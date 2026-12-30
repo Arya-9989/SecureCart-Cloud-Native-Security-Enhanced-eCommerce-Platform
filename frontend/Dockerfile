@@ -15,10 +15,13 @@ RUN find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.svg' -o -name
         -o -name '*.txt' \) -size +1k -exec gzip -9 -k -n {} +
 
 # ---- serve with unprivileged nginx (runs as uid 101, listens on 8080) -----------------
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24 AS runtime
-# Apply distro security fixes, then restore the unprivileged nginx user.
-USER 0
-RUN apk upgrade --no-cache
+# The official image starts as root: drop its `user` line and keep the pid and temp files
+# in /tmp, so it runs as uid 101 on a read-only root file system.
+FROM nginx:1.30.9-alpine3.24 AS runtime
+RUN apk upgrade --no-cache \
+    && sed -i -e '/^user /d' -e 's,^pid .*,pid /tmp/nginx.pid;,' \
+        -e 's,^http {,http {\n    client_body_temp_path /tmp/client_temp;\n    proxy_temp_path /tmp/proxy_temp;\n    fastcgi_temp_path /tmp/fastcgi_temp;\n    uwsgi_temp_path /tmp/uwsgi_temp;\n    scgi_temp_path /tmp/scgi_temp;,' \
+        /etc/nginx/nginx.conf
 USER 101
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf

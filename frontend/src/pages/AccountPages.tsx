@@ -164,7 +164,7 @@ const resetSchema = z
     confirm: z.string(),
   })
   .refine((data) => data.password === data.confirm, {
-    message: "Passwords don't match",
+    error: "Passwords don't match",
     path: ["confirm"],
   });
 type ResetForm = z.infer<typeof resetSchema>;

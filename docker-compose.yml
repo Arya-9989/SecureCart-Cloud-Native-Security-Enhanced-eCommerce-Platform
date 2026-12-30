@@ -16,7 +16,7 @@ x-hardening: &hardening
 
 services:
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-securecart}
       POSTGRES_USER: ${POSTGRES_USER:-securecart}
@@ -148,7 +148,7 @@ services:
   # Cache only: no persistence, bounded memory, least-recently-used eviction.
   redis:
     <<: *hardening
-    image: redis:8.8.3-alpine
+    image: redis:8.12.2-alpine
     user: "999:1000"
     command:
       - redis-server

@@ -24,7 +24,7 @@ import { useToast } from "@/components/ui/Toast";
 import { apiDownload, errorMessage, saveBlob } from "@/lib/api";
 import { adminApi, toQuery } from "@/lib/endpoints";
 import { STATUS_LABELS, formatDateTime, formatMoney } from "@/lib/format";
-import type { AdminOrder, OrderStatus } from "@/lib/types";
+import type { OrderStatus } from "@/lib/types";
 
 const PAGE_SIZE = 12;
 const TABS: { value: "" | OrderStatus; label: string }[] = [
@@ -284,7 +284,7 @@ export function AdminOrdersPage() {
               ) : data?.results.length === 0 ? (
                 <TableMessage colSpan={5}>No orders found.</TableMessage>
               ) : (
-                data?.results.map((order: AdminOrder) => (
+                data?.results.map((order) => (
                   <tr key={order.id} className="transition-colors hover:bg-surface-2/60">
                     <Td>
                       <button
