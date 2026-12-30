@@ -136,7 +136,7 @@ const passwordSchema = z
     next: z.string().min(10, "Use at least 10 characters").max(128),
     confirm: z.string(),
   })
-  .refine((d) => d.next === d.confirm, { message: "Passwords don't match", path: ["confirm"] });
+  .refine((d) => d.next === d.confirm, { error: "Passwords don't match", path: ["confirm"] });
 type PasswordForm = z.infer<typeof passwordSchema>;
 
 function PasswordSection() {

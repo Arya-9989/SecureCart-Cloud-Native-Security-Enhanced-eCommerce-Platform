@@ -158,7 +158,7 @@ Row locks are held only for the reservation transaction, never across the paymen
 | Frontend | React 19, TypeScript (strict), Vite, Tailwind CSS v4, React Router, TanStack Query, React Hook Form + Zod, Recharts, Radix UI, sonner, vaul, cmdk, Lucide icons, self-hosted Inter Variable |
 | Testing | pytest, pytest-django, coverage; Vitest, Testing Library, MSW; Playwright + axe-core |
 | Quality | Ruff (lint + format), mypy (strict, django-stubs), ESLint (typescript-eslint strict, jsx-a11y), Prettier |
-| Delivery | Multi-stage Dockerfiles, docker compose, nginx-unprivileged, GitHub Actions |
+| Delivery | Multi-stage Dockerfiles, docker compose, nginx (unprivileged), GitHub Actions |
 
 ## Quickstart
 

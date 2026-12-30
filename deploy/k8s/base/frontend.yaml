@@ -68,7 +68,7 @@ spec:
               exec:
                 command: ["/bin/sh", "-c", "sleep 5"]
           volumeMounts:
-            # nginx-unprivileged writes its pid and temp files here.
+            # nginx writes its pid and temp files here.
             - name: tmp
               mountPath: /tmp
       volumes:
